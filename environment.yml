@@ -1,0 +1,23 @@
+name: imgproc
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy
+  - scipy
+  - scikit-image
+  - matplotlib
+  - opencv
+  - pillow
+  - pywavelets
+  - pandas
+  - tqdm
+  - pip
+  - pytorch::pytorch
+  - pytorch::torchvision
+  - pytorch::cpuonly
+  - pip:
+      - python-docx
+      - reportlab
