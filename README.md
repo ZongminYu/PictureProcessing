@@ -36,16 +36,34 @@ PictureProcessing/
 
 ## 2. 环境准备（CPU 即可）
 
+**方式一：推荐 — conda + pip（已验证）**
+
 ```bash
-bash scripts/setup_env.sh        # 创建 conda 环境 imgproc
+# 1. 创建 conda 环境并安装科学计算包
+conda create -n imgproc python=3.10 numpy scipy scikit-image matplotlib pillow pywavelets pandas tqdm opencv -c conda-forge -y
+
+# 2. 激活并安装 PyTorch + 文档工具
+conda activate imgproc
+pip install torch torchvision python-docx reportlab
+
+# 3. macOS 用户：解决 OpenMP 冲突（仅需执行一次）
+conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE -n imgproc
+conda deactivate && conda activate imgproc
+```
+
+**方式二：精确复现（锁定版本）**
+
+```bash
+conda env create -f environment-lock.yml -n imgproc
 conda activate imgproc
 ```
 
-或：
+**方式三：纯 pip（venv）**
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.10 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+# macOS 需设置: export KMP_DUPLICATE_LIB_OK=TRUE
 ```
 
 ## 3. 运行

@@ -1,13 +1,24 @@
-numpy
-scipy
-scikit-image
-matplotlib
-opencv-python
-pillow
-PyWavelets
-pandas
-tqdm
-torch
-torchvision
-python-docx
-reportlab
+# === 图像去噪项目依赖 ===
+# 推荐复现方式:
+#   conda create -n imgproc python=3.10 numpy scipy scikit-image matplotlib pillow pywavelets pandas tqdm opencv -c conda-forge -y
+#   conda activate imgproc
+#   conda env config vars set KMP_DUPLICATE_LIB_OK=TRUE -n imgproc   # macOS 解决 OpenMP 冲突
+#   conda deactivate && conda activate imgproc
+#   pip install torch torchvision python-docx reportlab
+#
+# 或直接 pip (需自行处理 macOS OpenMP):
+#   pip install -r requirements.txt
+
+numpy==2.2.6
+scipy==1.15.2
+scikit-image==0.25.2
+matplotlib==3.10.9
+opencv-python==4.13.0
+pillow>=11.0
+PyWavelets==1.8.0
+pandas>=2.0
+tqdm>=4.60
+torch>=2.0
+torchvision>=0.15
+python-docx>=1.0
+reportlab>=4.0
